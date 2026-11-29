@@ -65,7 +65,7 @@ function link(href, text = '링크', containerTitle) {
 
 const events = h => [...h.window.__malsumAnalytics.log].map(([name]) => name);
 
-test('운영 도메인에서 gtag.js를 한 번 불러오고 자동 page_view는 끈다', () => {
+test('운영 도메인에서 gtag.js를 한 번 불러오고, 첫 page_view는 태그 자동 전송에 맡긴다', () => {
   const h = harness();
   h.run();
   h.flush();
@@ -73,13 +73,18 @@ test('운영 도메인에서 gtag.js를 한 번 불러오고 자동 page_view는
   assert.match(h.appended[0].src, /googletagmanager\.com\/gtag\/js\?id=G-DQVZNY3GMH$/);
   const config = [...h.window.dataLayer].find(args => args[0] === 'config');
   assert.equal(config[1], 'G-DQVZNY3GMH');
-  assert.equal(config[2].send_page_view, false);
+  assert.equal('send_page_view' in config[2], false);
+  const set = [...h.window.dataLayer].find(args => args[0] === 'set');
+  assert.equal(set[1].content_group, '홈');
+  // 첫 화면 page_view를 직접 보내지 않는다(태그 자동 전송과 중복 방지).
+  assert.equal([...h.window.dataLayer].some(args => args[0] === 'event'), false);
   assert.equal(config[2].allow_google_signals, false);
   assert.equal('debug_mode' in config[2], false);
   assert.deepEqual(events(h), ['page_view']);
   const pv = h.window.__malsumAnalytics.log[0][1];
   assert.equal(pv.page_location, 'https://www.malsumforest.com/');
   assert.equal(pv.content_group, '홈');
+  assert.equal(pv.automatic, true);
 });
 
 test('스크립트가 두 번 포함돼도 한 번만 동작한다', () => {
@@ -132,6 +137,9 @@ test('예술성경 해시 경로 이동을 가상 페이지로 세고, 일반 �
   ]);
   assert.equal(pvs[1].page_title, '내 손안의 예술성경 · 씨 뿌리는 사람');
   assert.equal(pvs[1].page_referrer, 'https://www.malsumforest.com/art-bible/');
+  // 해시 이동 page_view만 실제로 전송된다.
+  const sent = [...h.window.dataLayer].filter(args => args[0] === 'event' && args[1] === 'page_view');
+  assert.equal(sent.length, 2);
 });
 
 test('pushState는 세고 replaceState(읽기 위치 저장)는 세지 않는다', () => {

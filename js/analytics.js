@@ -1,8 +1,8 @@
 /* 말씀의 숲 방문 통계 (Google Analytics 4, 무료 gtag.js)
  *
  * - 모든 페이지 <head>에서 한 번만 불러온다. 두 번 포함돼도 한 번만 동작한다.
- * - page_view는 이 파일이 직접 보낸다(send_page_view:false).
- *   예술성경(#/w/...) 같은 해시 경로와 pushState 이동은 가상 페이지로 센다.
+ * - 페이지를 처음 열 때의 page_view는 Google 태그가 자동으로 보낸다(콘텐츠 그룹 포함).
+ *   그 뒤 예술성경(#/w/...) 같은 해시 경로와 pushState 이동만 이 파일이 가상 페이지로 보낸다.
  *   GA 관리 화면의 '향상된 측정 > 브라우저 기록 이벤트 기반 페이지 변경'은 꺼 둔다(중복 방지).
  * - 도서 구매 링크(부크크·교보문고)와 유튜브 링크 클릭을 이벤트로 남긴다.
  * - 운영 도메인에서만 전송한다. 그 밖(localhost 등)에서는 콘솔에만 기록한다.
@@ -45,39 +45,6 @@
 
   if (optedOut() || privacySignal) { w['ga-disable-' + ID] = true; return; }
 
-  var send;
-  if (live) {
-    // 다른 곳에서 이미 같은 태그를 넣었다면 이중 수집을 막기 위해 여기서 멈춘다.
-    if (d.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
-      if (w.console) console.warn('[말씀의 숲 통계] gtag.js가 이미 있어 중복 설치를 건너뜁니다.');
-      return;
-    }
-    w.dataLayer = w.dataLayer || [];
-    w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
-    var s = d.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-    (d.head || d.documentElement).appendChild(s);
-    w.gtag('js', new Date());
-    var config = {
-      send_page_view: false,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_flags: 'SameSite=Lax;Secure'
-    };
-    if (debug) config.debug_mode = true; // false도 디버그로 취급되므로 필요할 때만 넣는다
-    w.gtag('config', ID, config);
-    send = function (name, params) { log.push([name, params]); w.gtag('event', name, params); };
-  } else {
-    // 개발·미리보기 환경: 실제 전송 없이 기록만 남긴다.
-    send = function (name, params) {
-      log.push([name, params]);
-      if (w.console && console.info) console.info('[말씀의 숲 통계 · 미전송]', name, params);
-    };
-  }
-  api.enabled = true;
-  api.send = send;
-
   /* ---------- 콘텐츠 분류 ---------- */
   var SECTIONS = {
     '': '홈',
@@ -103,6 +70,41 @@
     return 'browser';
   }
 
+  var send;
+  if (live) {
+    // 다른 곳에서 이미 같은 태그를 넣었다면 이중 수집을 막기 위해 여기서 멈춘다.
+    if (d.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+      if (w.console) console.warn('[말씀의 숲 통계] gtag.js가 이미 있어 중복 설치를 건너뜁니다.');
+      return;
+    }
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    (d.head || d.documentElement).appendChild(s);
+    w.gtag('js', new Date());
+    // 첫 page_view는 Google 태그가 스스로 보낸다. 태그 설정에 따라 화면 안 config가 무시될 수 있으므로
+    // send_page_view:false에 기대지 않고, 첫 화면은 여기서 따로 보내지 않는다(중복 방지).
+    w.gtag('set', { content_group: section(w.location.pathname), display_mode: displayMode() });
+    var config = {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_flags: 'SameSite=Lax;Secure'
+    };
+    if (debug) config.debug_mode = true; // false도 디버그로 취급되므로 필요할 때만 넣는다
+    w.gtag('config', ID, config);
+    send = function (name, params) { log.push([name, params]); w.gtag('event', name, params); };
+  } else {
+    // 개발·미리보기 환경: 실제 전송 없이 기록만 남긴다.
+    send = function (name, params) {
+      log.push([name, params]);
+      if (w.console && console.info) console.info('[말씀의 숲 통계 · 미전송]', name, params);
+    };
+  }
+  api.enabled = true;
+  api.send = send;
+
   /* ---------- 페이지 보기 ---------- */
   // 해시 중 '#/'로 시작하는 것만 화면 경로로 본다(예술성경). 문단 앵커·읽기 위치(#P001 등)는 세지 않는다.
   function routeHash() {
@@ -126,6 +128,7 @@
     var loc = currentLocation();
     var now = Date.now();
     if (loc === lastLocation && now - lastSentAt < 2000) return; // 같은 화면 연속 전송 방지
+    if (live) w.gtag('set', { content_group: section(w.location.pathname) });
     var params = {
       page_location: loc,
       page_title: d.title,
@@ -144,7 +147,20 @@
     timer = setTimeout(pageView, delay);
   }
 
-  schedulePageView(routeHash() ? 800 : 0);
+  // 첫 화면: 운영 도메인에서는 Google 태그가 자동 전송하므로 기록만 하고, 개발 환경에서는 콘솔에 남긴다.
+  (function initialView() {
+    lastLocation = currentLocation();
+    lastSentAt = Date.now();
+    var params = {
+      page_location: lastLocation,
+      page_title: d.title,
+      content_group: section(w.location.pathname),
+      display_mode: displayMode(),
+      automatic: true
+    };
+    log.push(['page_view', params]);
+    if (!live && w.console && console.info) console.info('[말씀의 숲 통계 · 미전송]', 'page_view', params);
+  })();
 
   w.addEventListener('hashchange', function () {
     if (routeHash() || /^#\/?$/.test(w.location.hash) && lastLocation.indexOf('#/') > -1) schedulePageView(800);
