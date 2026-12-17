@@ -1,0 +1,119 @@
+{
+  "forthcoming": [
+    {
+      "id": "weakness-and-grace",
+      "title": "약함과 은혜",
+      "meta": "말씀의 숲 주제호 04 · 제작 중"
+    },
+    {
+      "id": "bible-atlas-1",
+      "title": "성경 아틀라스 제1권",
+      "meta": "땅으로 읽는 성경 · 출간 전 미리보기",
+      "detail": "/series/land-reading/"
+    }
+  ],
+  "listed": [
+    {
+      "id": "return-and-welcome",
+      "title": "돌아옴과 환대",
+      "group": "말씀의 숲 주제호",
+      "meta": "말씀의 숲 주제호 01 · 발행 2026. 08. 21 · 118쪽",
+      "detail": "/books/return-and-welcome/",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000220957587",
+      "cover": "/assets/img/web/return-and-welcome-cover-w240.webp"
+    },
+    {
+      "id": "waiting-and-time",
+      "title": "기다림과 때",
+      "group": "말씀의 숲 주제호",
+      "meta": "말씀의 숲 주제호 02 · 발행 2026. 09. 03 · 115쪽",
+      "detail": "/books/waiting-and-time/",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000221179927",
+      "cover": "/assets/img/web/waiting-and-time-cover-w240.webp"
+    },
+    {
+      "id": "fear-and-faith",
+      "title": "두려움과 믿음",
+      "group": "말씀의 숲 주제호",
+      "meta": "말씀의 숲 주제호 03 · 발행 2026. 09. 08",
+      "detail": "/books/fear-and-faith/",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000221168623",
+      "cover": "/assets/img/web/fear-and-faith-cover-w240.webp"
+    },
+    {
+      "id": "bible-literary-map-1",
+      "title": "성경문학지도 1 모세오경",
+      "group": "성경문학지도",
+      "meta": "창세기–신명기",
+      "description": "창세기부터 신명기까지, 모세오경 다섯 권의 구성과 이야기 흐름을 살피며 통독을 이어 가는 책입니다.",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000222184687",
+      "cover": "/assets/img/web/bible-literary-map-1-cover-w360.webp"
+    },
+    {
+      "id": "bible-literary-map-2",
+      "title": "성경문학지도 2 역사서",
+      "group": "성경문학지도",
+      "meta": "여호수아–에스더",
+      "description": "여호수아부터 에스더까지, 이스라엘의 정착과 왕국, 포로기와 귀환을 따라 역사서의 이야기 흐름을 살핍니다.",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000222184685",
+      "cover": "/assets/img/web/bible-literary-map-2-cover-w360.webp"
+    },
+    {
+      "id": "bible-literary-map-3",
+      "title": "성경문학지도 3 시가서",
+      "group": "성경문학지도",
+      "meta": "욥기–아가",
+      "description": "욥기부터 아가까지, 고난과 기도, 지혜와 사랑을 노래하는 시가서 다섯 권의 흐름을 살핍니다.",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000222184683",
+      "cover": "/assets/img/web/bible-literary-map-3-cover-w360.webp"
+    },
+    {
+      "id": "bible-literary-map-4",
+      "title": "성경문학지도 4 예언서",
+      "group": "성경문학지도",
+      "meta": "이사야–말라기 · 발행일 2026. 12. 21",
+      "description": "이사야부터 말라기까지, 예언서의 역사적 맥락과 심판, 회복의 메시지를 따라 읽습니다.",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000222242922",
+      "cover": "/assets/img/web/bible-literary-map-4-cover-w360.webp",
+      "releaseDate": "2026-12-21"
+    },
+    {
+      "id": "bible-literary-map-5",
+      "title": "성경문학지도 5 복음서와 사도행전",
+      "group": "성경문학지도",
+      "meta": "마태복음–사도행전 · 발행일 2026. 12. 21",
+      "description": "네 복음서와 사도행전을 따라 예수 그리스도의 사역과 복음의 확장 흐름을 살핍니다.",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000222242920",
+      "cover": "/assets/img/web/bible-literary-map-5-cover-w360.webp",
+      "releaseDate": "2026-12-21"
+    },
+    {
+      "id": "bible-literary-map-6",
+      "title": "성경문학지도 6 서신서와 요한계시록",
+      "group": "성경문학지도",
+      "meta": "로마서–요한계시록 · 발행일 2026. 12. 21",
+      "description": "신약 서신서와 요한계시록의 문맥과 핵심 메시지를 따라 읽습니다.",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000222242921",
+      "cover": "/assets/img/web/bible-literary-map-6-cover-w360.webp",
+      "releaseDate": "2026-12-21"
+    },
+    {
+      "id": "malsum-forest",
+      "title": "말씀의 숲",
+      "group": "에세이",
+      "meta": "에세이 · 발행 2026. 08. 14",
+      "detail": "/books/malsum-forest/",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000220846081",
+      "cover": "/assets/img/web/malsum-forest-cover-w240.webp"
+    },
+    {
+      "id": "transparent-lake",
+      "title": "투명의 호수",
+      "group": "에세이",
+      "meta": "에세이 · 발행 2026. 09. 11 · 74쪽",
+      "detail": "/books/transparent-lake/",
+      "purchase": "https://product.kyobobook.co.kr/detail/S000221331239",
+      "cover": "/assets/img/web/transparent-lake-cover-w240.webp"
+    }
+  ]
+}
