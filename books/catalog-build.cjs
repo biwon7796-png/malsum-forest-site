@@ -11,7 +11,7 @@ const detail=(b,label='책 자세히 보기 →')=>'<a class="bk-link" href="'+e
 const maps=data.listed.filter(b=>b.group==='성경문학지도');
 const feature=`  <section class="bk-literary" aria-labelledby="bk-literary-title">
     <div class="bk-wrap">
-      <div class="bk-literary__head"><div><p class="bk-eyebrow">성경 읽기를 돕는 책</p><h2 class="bk-title" id="bk-literary-title">성경문학지도</h2></div><a class="bk-link" href="/bible-literary-map/">온라인 성경문학지도 보기 →</a></div>
+      <div class="bk-literary__head"><div><p class="bk-eyebrow">성경 읽기를 돕는 책</p><h2 class="bk-title" id="bk-literary-title">성경문학지도</h2></div><a class="bk-link" href="/bible-literary-map/">성경문학지도 미리보기 →</a></div>
       <ul class="bk-literary__shelf">${maps.map(b=>`
         <li class="bk-literary__item" data-book-id="${esc(b.id)}">
           <img src="${esc(b.cover)}" alt="《${esc(b.title)}》 앞표지" width="360" height="509" loading="lazy" decoding="async">
