@@ -405,6 +405,28 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 }
 @media(prefers-reduced-motion:reduce){.project-card__media img{transition:none}.project-card:hover .project-card__media img{transform:none}}
 
+
+/* ===== HOME DISCOVERY: current public reading and publication paths ===== */
+.home-discovery{background:var(--olivep);padding:48px 0 52px;border-top:1px solid var(--rule-soft)}
+.home-discovery__title{font:700 clamp(26px,2.7vw,36px)/1.25 var(--serif);letter-spacing:-.035em;color:var(--navy);margin-bottom:24px}
+.home-discovery__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:38px;align-items:stretch}
+.home-discovery__atlas{display:grid;grid-template-columns:minmax(150px,.94fr) minmax(0,1fr);align-items:center;gap:24px;min-width:0;padding:16px;background:#fafbf7;border:1px solid var(--rule)}
+.home-discovery__atlas img{width:100%;height:auto;display:block;border:1px solid var(--rule-soft)}
+.home-discovery__content{min-width:0}
+.home-discovery__label{color:var(--blue-text);font-size:12px;font-weight:700;line-height:1.45;margin-bottom:6px}
+.home-discovery__name{font-size:clamp(18px,2vw,24px);line-height:1.3;letter-spacing:-.035em;font-weight:700;color:var(--navy)}
+.home-discovery__text{color:var(--muted);font-size:14px;line-height:1.6;margin-top:7px}
+.home-discovery__go{display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:1.4;font-weight:700;color:var(--navy);border-bottom:1px solid var(--rule);padding-bottom:2px;margin-top:12px}
+.home-discovery__links{display:grid;align-content:center}
+.home-discovery__link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:17px 2px;border-top:1px solid var(--rule)}
+.home-discovery__link:last-child{border-bottom:1px solid var(--rule)}
+.home-discovery__arrow{font-size:23px;line-height:1;color:var(--navy);padding:4px;transition:transform .2s}
+.home-discovery__atlas:hover .home-discovery__name,.home-discovery__link:hover .home-discovery__name{color:var(--blue-text)}
+.home-discovery__link:hover .home-discovery__arrow{transform:translateX(3px)}
+@media(max-width:850px){.home-discovery__grid{grid-template-columns:1fr;gap:17px}.home-discovery__atlas{grid-template-columns:minmax(110px,.8fr) minmax(0,1fr)}}
+@media(max-width:600px){.home-discovery{padding:32px 0 33px}.home-discovery__title{font-size:26px;margin-bottom:18px}.home-discovery__atlas{padding:12px;gap:13px;grid-template-columns:minmax(100px,.76fr) minmax(0,1fr)}.home-discovery__name{font-size:18px}.home-discovery__text{font-size:13px;margin-top:5px}.home-discovery__go{margin-top:8px}.home-discovery__link{padding:13px 0}.home-discovery__label{font-size:11px}}
+@media(max-width:340px){.home-discovery__atlas{grid-template-columns:1fr}.home-discovery__atlas img{max-width:100%}}
+
 </style>
 </head>
 <body>
@@ -439,6 +461,35 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     </div>
     <p class="hero__note">《투명의 호수》에서 꺼낸 공개 글 한 편으로 시작합니다.</p>
   </div></div>
+</section>
+
+
+<!-- HOME DISCOVERY — public content only -->
+<section class="home-discovery" id="new-in-forest" aria-labelledby="home-discovery-title">
+  <div class="wrap">
+    <h2 class="home-discovery__title" id="home-discovery-title">새롭게 만나는 말씀의 숲</h2>
+    <div class="home-discovery__grid">
+      <a class="home-discovery__atlas" href="/series/land-reading/">
+        <img src="/assets/img/series/land-reading/atlas01-20261217/atlas01-home-w800.webp" alt="성경 세계 종합 지도 펼침면" width="800" height="545" loading="lazy" decoding="async">
+        <div class="home-discovery__content">
+          <p class="home-discovery__label">출간 전 미리보기</p>
+          <h3 class="home-discovery__name">성경 아틀라스 제1권</h3>
+          <p class="home-discovery__text">실제 지형 지도와 조판 페이지로 성경의 땅을 읽습니다.</p>
+          <span class="home-discovery__go">책 미리보기 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <div class="home-discovery__links">
+        <a class="home-discovery__link" href="/bible-literary-map/">
+          <div><h3 class="home-discovery__name">성경문학지도</h3><p class="home-discovery__text">성경 66권의 구조와 통독의 흐름을 한눈에 살펴봅니다.</p></div>
+          <span class="home-discovery__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="home-discovery__link" href="/word-library/">
+          <div><h3 class="home-discovery__name">말씀의 서재</h3><p class="home-discovery__text">성경 인물·지명·사건 등 150편의 성경 백과를 만나보세요.</p></div>
+          <span class="home-discovery__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 2. OPEN PAGES — first reading experience -->
