@@ -426,6 +426,46 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:600px){.home-discovery{padding:32px 0 33px}.home-discovery__title{font-size:26px;margin-bottom:18px}.home-discovery__atlas{padding:12px;gap:13px;grid-template-columns:minmax(100px,.76fr) minmax(0,1fr)}.home-discovery__name{font-size:18px}.home-discovery__text{font-size:13px;margin-top:5px}.home-discovery__go{margin-top:8px}.home-discovery__link{padding:13px 0}.home-discovery__label{font-size:11px}}
 @media(max-width:340px){.home-discovery__atlas{grid-template-columns:1fr}.home-discovery__atlas img{max-width:100%}}
 
+
+/* Homepage editorial overview: concise entry points, no repeated previews. */
+.hero__note{font-size:16px;max-width:460px;margin-top:22px;line-height:1.7;color:var(--body)}
+.hero__actions{margin-top:26px;gap:10px 22px}
+.home-discovery{padding:32px 0;background:var(--olivep)}
+.home-discovery__grid{grid-template-columns:1fr}
+.home-discovery__atlas{max-width:none;grid-template-columns:minmax(120px,220px) minmax(0,1fr)}
+.published{padding:58px 0 52px;background:var(--paper)}
+.published__intro .body{margin-top:12px;max-width:630px}
+.book-shelf{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:26px;padding:24px 0 0;gap:30px}
+.book-item{grid-template-columns:minmax(76px,112px) minmax(0,1fr);gap:16px}
+.published__index{border:0;padding-top:20px}
+.book-link{line-height:1.4}
+.projects-home{padding:54px 0 58px}
+.open{padding:48px 0 48px}
+.open__head{padding-bottom:20px}
+.open-lead{display:block;padding:26px 0 20px}
+.open-lead__excerpt{margin-top:14px}
+.open-lead__actions{margin-top:12px}
+.open__related-label{margin-top:18px}
+.story__link{grid-template-columns:100px minmax(0,1fr) 24px;min-height:76px;padding:12px 0}
+.open__index{margin-top:16px}
+.explore{padding:48px 0 52px}
+.explore__rows{margin-top:26px}
+.video-channels{padding:40px 0 44px}
+.video-channel{min-height:0}
+.visual{min-height:360px}
+.visual .visual__copy{padding:56px 0 48px}
+.visual .section-title{font-size:clamp(34px,4vw,54px)}
+.visual .body{margin-top:12px}
+.visual .cta{margin-top:14px}
+.about{min-height:0}
+.about__copy{padding:50px 7vw 44px}
+.about__points{margin-top:24px;gap:16px}
+.about__media{min-height:320px}
+@media(max-width:1080px){.book-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.book-shelf{grid-template-columns:1fr;gap:16px}.book-item{grid-template-columns:86px minmax(0,1fr);gap:18px}.book-item__cover img{max-height:132px;object-fit:contain;object-position:top left}.published,.projects-home,.open,.explore{padding:38px 0 42px}.about__copy{padding:38px 24px}.about__media{min-height:220px}.visual{min-height:320px}.visual .visual__copy{padding:42px 0}.visual .section-title{font-size:36px}.hero__note{font-size:15px}.hero__actions{gap:8px 16px;margin-top:20px}.hero__read{padding:0 16px}.story__link{grid-template-columns:1fr 22px;grid-template-areas:"index arrow" "text arrow";gap:4px 12px;min-height:76px}.story__title{font-size:21px}.open-lead__title{font-size:32px}}
+@media(max-width:600px){.home-discovery__atlas{grid-template-columns:minmax(100px,.76fr) minmax(0,1fr)}}
+@media(max-width:340px){.home-discovery__atlas{grid-template-columns:1fr}.hero__copy{padding-top:38px}}
+
 </style>
 </head>
 <body>
@@ -436,34 +476,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
     <a class="wordmark" href="/#page-top" aria-label="말씀의 숲 홈"><img class="wordmark__ma" src="/favicon-48x48.png" alt="" width="48" height="48" aria-hidden="true"><b>말씀의 숲</b></a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">메뉴</button>
     <nav class="navlinks" id="primary-menu" aria-label="주요 메뉴">
-      <a href="/" aria-current="page">홈</a><a href="/open-pages/">열린 페이지</a>
-      <a href="/stories/">이야기</a>
+      <a href="/" aria-current="page">홈</a>
       <a href="/books/">책</a>
+      <a href="#digital-projects">성경 연구</a>
+      <a href="/open-pages/">열린 페이지</a>
       <a href="/series/">시리즈</a>
-      <a href="/art-bible/">예술성경</a>
-      <a href="/judebible/">주드성경</a><a href="/bible-literary-map/">성경 문학 지도</a><a href="/word-library/">말씀의 서재</a>
+      <a href="/stories/">이야기</a>
       <a href="#about">소개</a>
     </nav>
   </div>
 </header>
 
 <main id="main" tabindex="-1">
-<!-- 1. HERO — brand sentence first, reading before buying -->
 <section class="hero" aria-labelledby="hero-title">
   <figure class="hero__image"><img src="assets/img/hero-v2.jpg" alt="흰 벽 위로 드리운 잎 그림자와 펼쳐진 책, 햇빛이 비치는 바다" width="1072" height="941" fetchpriority="high"></figure>
   <div class="wrap"><div class="hero__copy">
     <h1 class="hero__brand" id="hero-title"><span class="hero__brand-ko">말씀의 숲</span><span class="hero__brand-en">Malsum Forest</span></h1>
     <p class="hero__vision">삶의 본질과 의미를 담아<br>미쁘고 아름다운 책을 만듭니다.</p>
+    <p class="hero__note">성경을 깊이 읽고, 삶을 성찰하며, 그 발견을 책으로 전합니다.</p>
     <div class="hero__actions">
-      <a class="hero__read" href="/open-pages/transparent-lake/">한 편 읽기<span aria-hidden="true">→</span></a>
-      <a class="hero__books" href="/books/">책 살펴보기<span aria-hidden="true">→</span></a>
+      <a class="hero__read" href="/books/">책 살펴보기<span aria-hidden="true">→</span></a>
+      <a class="hero__books" href="#digital-projects">성경 연구하기<span aria-hidden="true">→</span></a>
+      <a class="hero__books" href="/open-pages/">한 편 읽기<span aria-hidden="true">→</span></a>
     </div>
-    <p class="hero__note">《투명의 호수》에서 꺼낸 공개 글 한 편으로 시작합니다.</p>
   </div></div>
 </section>
 
-
-<!-- HOME DISCOVERY — public content only -->
 <section class="home-discovery" id="new-in-forest" aria-labelledby="home-discovery-title">
   <div class="wrap">
     <h2 class="home-discovery__title" id="home-discovery-title">새롭게 만나는 말씀의 숲</h2>
@@ -477,28 +515,79 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
           <span class="home-discovery__go">책 미리보기 <span aria-hidden="true">→</span></span>
         </div>
       </a>
-      <div class="home-discovery__links">
-        <a class="home-discovery__link" href="/word-library/">
-          <div><h3 class="home-discovery__name">말씀의 서재</h3><p class="home-discovery__text">성경 인물·지명·사건 등 150편의 성경 백과를 만나보세요.</p></div>
-          <span class="home-discovery__arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- 2. OPEN PAGES — first reading experience -->
+<section class="published" id="books" aria-labelledby="published-title">
+  <span class="anchor-alias" id="published" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="published__intro"><p class="eyebrow">책</p><h2 class="section-title" id="published-title">말씀의 숲에서 만나는 책</h2><p class="body">성경과 삶을 깊이 읽는 주제호, 삶의 장면을 오래 바라보는 에세이.</p></div>
+    <ul class="book-shelf" aria-label="대표 출간 도서">
+      <li class="book-item">
+          <figure class="book-item__cover"><img src="assets/img/web/fear-and-faith-cover-w240.webp" srcset="assets/img/web/fear-and-faith-cover-w240.webp 240w, assets/img/web/fear-and-faith-cover-w480.webp 480w" sizes="96px" alt="《말씀의 숲》 주제호 03 《두려움과 믿음》 공식 표지" width="240" height="338" loading="lazy" decoding="async"></figure>
+          <div class="book-item__meta">
+            <p class="book-item__issue">말씀의 숲 주제호 03</p>
+            <h3 class="book-item__title">두려움과 믿음</h3>
+            <p class="book-item__pub">발행 2026. 09. 08</p>
+            <a class="book-link" href="/books/fear-and-faith/">책 자세히 보기 →</a>
+<a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000221168623" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
+          </div>
+        </li>
+<li class="book-item">
+          <figure class="book-item__cover"><img src="assets/img/web/waiting-and-time-cover-w240.webp" srcset="assets/img/web/waiting-and-time-cover-w240.webp 240w, assets/img/web/waiting-and-time-cover-w480.webp 480w" sizes="96px" alt="《말씀의 숲》 주제호 02 《기다림과 때》 공식 앞표지" width="240" height="345" loading="lazy" decoding="async"></figure>
+          <div class="book-item__meta">
+            <p class="book-item__issue">말씀의 숲 주제호 02</p>
+            <h3 class="book-item__title">기다림과 때</h3>
+            <p class="book-item__pub">발행 2026. 09. 03</p>
+            <a class="book-link" href="/books/waiting-and-time/">책 자세히 보기 →</a>
+<a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000221179927" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
+          </div>
+        </li>
+<li class="book-item"><figure class="book-item__cover"><img src="assets/img/web/transparent-lake-cover-w480.webp" srcset="assets/img/web/transparent-lake-cover-w240.webp 240w, assets/img/web/transparent-lake-cover-w480.webp 480w, assets/img/transparent-lake-cover.png 1024w" sizes="(max-width:560px) 56vw, 260px" alt="《투명의 호수》 공식 표지" width="480" height="720" loading="lazy" decoding="async"></figure><div class="book-item__meta"><p class="book-item__issue">에세이 · 글과 그림</p><h3 class="book-item__title">투명의 호수</h3><p class="book-item__pub">발행 2026. 09. 11</p><a class="book-link" href="/books/transparent-lake/">책 자세히 보기 →</a><a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000221331239" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a></div></li>
+    </ul>
+    <div class="published__index"><a class="cta" href="/books/">모든 책 보기 →</a></div>
+  </div>
+</section>
+
+<section class="projects-home" id="digital-projects" aria-labelledby="projects-home-title">
+  <div class="wrap">
+    <div class="projects-home__head">
+      <div><p class="eyebrow">디지털 성경 서비스</p><h2 class="section-title" id="projects-home-title">말씀을 더 깊이 읽는 네 가지 길</h2></div>
+      <p class="body">묵상에서 본문 연구와 통독, 성경의 역사·문화적 배경 탐색까지 필요한 도구를 선택해 보세요.</p>
+    </div>
+    <div class="projects-home__grid">
+      <article class="project-card project-card--study" aria-labelledby="project-study-title">
+        <div class="project-card__media"><img src="/assets/img/web/home-digital-study-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
+        <div class="project-card__copy"><p class="project-card__label">본문 연구</p><h3 id="project-study-title">주드성경</h3><p>원문과 본문 연구, 지도와 연표를 함께 살피며 성경의 문맥을 깊이 읽습니다.</p><a class="project-card__link" href="/judebible/">주드성경 알아보기 →</a></div>
+      </article>
+      <article class="project-card project-card--map" aria-labelledby="project-map-title">
+        <div class="project-card__media"><img src="/assets/img/web/home-digital-map-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
+        <div class="project-card__copy"><p class="project-card__label">성경 통독</p><h3 id="project-map-title">성경문학지도</h3><p>성경 66권의 문학단위와 문맥을 따라 읽는 통독 안내서. 전 6권의 실제 내지를 미리 살펴보세요.</p><a class="project-card__link" href="/bible-literary-map/">성경문학지도 미리보기 →</a></div>
+      </article>
+      <article class="project-card project-card--library" aria-labelledby="project-library-title">
+        <div class="project-card__media"><img src="/assets/img/web/home-digital-library-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
+        <div class="project-card__copy"><p class="project-card__label">성경 배경 탐색</p><h3 id="project-library-title">말씀의 서재</h3><p>인물·민족·지명·사물·제도·사건을 다루는 150편의 성경 백과를 검색합니다.</p><a class="project-card__link" href="/word-library/">말씀의 서재 찾아보기 →</a></div>
+      </article>
+      <article class="project-card project-card--art" aria-labelledby="project-art-title">
+        <div class="project-card__media"><img src="/assets/img/web/home-digital-art-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
+        <div class="project-card__copy"><p class="project-card__label">묵상</p><h3 id="project-art-title">내 손안의 예술성경</h3><p>그림과 음악, 말씀을 함께 감상하며 한 본문에 천천히 머무는 작은 웹북입니다.</p><a class="project-card__link" href="/art-bible/">예술성경 펼치기 →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="open" id="open-pages" aria-labelledby="open-title">
   <span class="anchor-alias" id="stories" aria-hidden="true"></span>
   <div class="wrap">
     <div class="open__head">
       <div><p class="eyebrow">열린 페이지</p><h2 class="section-title" id="open-title">책 밖으로 열리는<br>이야기들</h2></div>
-      <p class="body">책의 표지를 다시 보여 주기보다, 그 안에서 시작된 생각과 질문을 한 페이지씩 꺼내 놓습니다.</p>
+      <p class="body">책에서 시작된 생각과 질문을 한 페이지씩 만나보세요.</p>
     </div>
 
     <article class="open-lead" aria-labelledby="open-lead-title">
       <div class="open-lead__copy">
-        <p class="open-lead__index">OPEN PAGE 09</p>
+        <p class="open-lead__index">공개 에세이</p>
         <h3 class="open-lead__title" id="open-lead-title">투명의 호수</h3>
         <p class="open-lead__source">《투명의 호수》 · 서문과 책의 제목이 된 마지막 글</p>
         <blockquote class="open-lead__excerpt">투명의 호수에 마음을 비추면<br>함께 숨쉬며 다시 생기를 얻는다</blockquote>
@@ -507,24 +596,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
           <a class="open-lead__book" href="/books/transparent-lake/">이 글이 실린 책 · 투명의 호수 →</a>
         </div>
       </div>
-      <figure class="open-lead__cover"><a href="/open-pages/transparent-lake/" tabindex="-1" aria-hidden="true"><img src="assets/img/web/transparent-lake-cover-w480.webp" srcset="assets/img/web/transparent-lake-cover-w240.webp 240w, assets/img/web/transparent-lake-cover-w480.webp 480w" sizes="(max-width:560px) 132px, 240px" alt="《투명의 호수》 공식 표지" width="480" height="720" loading="lazy" decoding="async"></a></figure>
     </article>
 
     <p class="open__related-label">이어 읽기</p>
     <ul class="open__list" aria-label="이어 읽을 공개 글">
       <li>
         <a href="/open-pages/cezannes-apple/" class="story__link">
-          <span class="story__index">OPEN PAGE 10</span>
+          <span class="story__index">에세이</span>
           <span class="story__text"><span class="story__title">세잔의 사과</span><span class="story__source">《투명의 호수》 · 에세이</span></span>
-          <span class="story__asset"><img src="assets/img/web/transparent-lake-cover-w240.webp" alt="《투명의 호수》 공식 표지" width="240" height="360" loading="lazy" decoding="async"></span>
           <span class="story__arrow" aria-hidden="true">↗</span>
         </a>
       </li>
       <li>
         <a href="/open-pages/tunnel-to-forest/" class="story__link">
-          <span class="story__index">OPEN PAGE 08</span>
+          <span class="story__index">에세이</span>
           <span class="story__text"><span class="story__title">터널에서 숲으로</span><span class="story__source">《말씀의 숲》 · 11장 · 에세이</span></span>
-          <span class="story__asset"><img src="assets/img/web/malsum-forest-cover-w240.webp" alt="《말씀의 숲》 공식 앞표지" width="240" height="369" loading="lazy" decoding="async"></span>
           <span class="story__arrow" aria-hidden="true">↗</span>
         </a>
       </li>
@@ -535,91 +621,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </div>
 </section>
 
-<!-- 3. BOOKS — the essay continues into the book -->
-<section class="published" id="books" aria-labelledby="published-title">
-  <span class="anchor-alias" id="published" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="published__grid">
-      <div class="published__intro">
-        <p class="eyebrow">책</p>
-        <h2 class="section-title" id="published-title">지금 만날 수 있는<br>말씀의 숲</h2>
-        <p class="body">한 편의 글이 한 권의 책으로 이어집니다. 성경 본문을 깊이 읽는 주제호와, 삶의 장면을 오래 바라본 에세이를 펴냅니다.</p>
-      </div>
-
-      <article class="book-lead" aria-labelledby="book-lead-title">
-        <figure class="book-lead__cover"><img src="assets/img/web/transparent-lake-cover-w480.webp" srcset="assets/img/web/transparent-lake-cover-w240.webp 240w, assets/img/web/transparent-lake-cover-w480.webp 480w, assets/img/transparent-lake-cover.png 1024w" sizes="(max-width:560px) 56vw, 260px" alt="《투명의 호수》 공식 표지" width="480" height="720" loading="lazy" decoding="async"></figure>
-        <div class="book-lead__meta">
-          <p class="book-lead__bridge">방금 읽은 〈투명의 호수〉는 이 책의 제목이 된 마지막 글입니다.</p>
-          <p class="book-lead__issue">에세이 · 글과 그림</p>
-          <h3 class="book-lead__title" id="book-lead-title">투명의 호수</h3>
-          <p class="book-lead__desc">사람과 관계, 사랑과 헤어짐, 기억과 기다림, 그리고 일상 속에서 문득 마주하는 깊은 순간들을 글과 그림으로 담은 에세이입니다.</p>
-          <dl class="book-lead__facts">
-            <div><dt>지은이</dt><dd>이승주</dd></div>
-            <div><dt>발행일</dt><dd>2026. 09. 11</dd></div>
-            <div><dt>발행처</dt><dd>퍼플</dd></div>
-            <div><dt>분량</dt><dd>74쪽</dd></div>
-          </dl>
-          <a class="book-link" href="/books/transparent-lake/">책 자세히 보기 →</a>
-<a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000221331239" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-        </div>
-      </article>
-
-      <ul class="book-shelf" aria-label="함께 만날 수 있는 책">
-        <li class="book-item">
-          <figure class="book-item__cover"><img src="assets/img/web/fear-and-faith-cover-w240.webp" srcset="assets/img/web/fear-and-faith-cover-w240.webp 240w, assets/img/web/fear-and-faith-cover-w480.webp 480w" sizes="96px" alt="《말씀의 숲》 주제호 03 《두려움과 믿음》 공식 표지" width="240" height="338" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <p class="book-item__issue">말씀의 숲 주제호 03</p>
-            <h3 class="book-item__title">두려움과 믿음</h3>
-            <p class="book-item__pub">발행 2026. 09. 08</p>
-            <a class="book-link" href="/books/fear-and-faith/">책 자세히 보기 →</a>
-<a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000221168623" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item">
-          <figure class="book-item__cover"><img src="assets/img/web/waiting-and-time-cover-w240.webp" srcset="assets/img/web/waiting-and-time-cover-w240.webp 240w, assets/img/web/waiting-and-time-cover-w480.webp 480w" sizes="96px" alt="《말씀의 숲》 주제호 02 《기다림과 때》 공식 앞표지" width="240" height="345" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <p class="book-item__issue">말씀의 숲 주제호 02</p>
-            <h3 class="book-item__title">기다림과 때</h3>
-            <p class="book-item__pub">발행 2026. 09. 03</p>
-            <a class="book-link" href="/books/waiting-and-time/">책 자세히 보기 →</a>
-<a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000221179927" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item">
-          <figure class="book-item__cover"><img src="assets/img/web/return-and-welcome-cover-w240.webp" srcset="assets/img/web/return-and-welcome-cover-w240.webp 240w, assets/img/web/return-and-welcome-cover-w480.webp 480w" sizes="96px" alt="《말씀의 숲》 주제호 01 《돌아옴과 환대》 공식 앞표지" width="240" height="339" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <p class="book-item__issue">말씀의 숲 주제호 01</p>
-            <h3 class="book-item__title">돌아옴과 환대</h3>
-            <p class="book-item__pub">발행 2026. 08. 21</p>
-            <a class="book-link" href="/books/return-and-welcome/">책 자세히 보기 →</a>
-<a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000220957587" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item book-item--archive">
-          <figure class="book-item__cover"><img src="assets/img/web/malsum-forest-cover-w240.webp" srcset="assets/img/web/malsum-forest-cover-w240.webp 240w, assets/img/web/malsum-forest-cover-w480.webp 480w" sizes="96px" alt="《말씀의 숲》 공식 앞표지" width="240" height="369" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <p class="book-item__issue">에세이</p>
-            <h3 class="book-item__title">말씀의 숲</h3>
-            <p class="book-item__pub">발행 2026. 08. 14</p>
-            <a class="book-link" href="/books/malsum-forest/">책 자세히 보기 →</a>
-<a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000220846081" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-          </div>
-        </li>
-      </ul>
-
-      <div class="published__index">
-        <a class="cta" href="/books/">모든 책 보기 →</a>
-      </div>
-    </div>
-
-    <div class="forthcoming" aria-label="제작 중인 책">
-      <h3>제작 중</h3>
-      <p class="forthcoming__item"><b>약함과 은혜</b><span>말씀의 숲 주제호 04 · 제작 중</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- 4. SERIES — the planned world the books belong to -->
 <section class="explore" id="series" aria-labelledby="explore-title">
   <div class="wrap">
     <div class="explore__head">
@@ -640,35 +641,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </div>
 </section>
 
-<!-- DIGITAL PROJECTS — four public reading and research services -->
-<section class="projects-home" id="digital-projects" aria-labelledby="projects-home-title">
-  <div class="wrap">
-    <div class="projects-home__head">
-      <div><p class="eyebrow">디지털 성경 서비스</p><h2 class="section-title" id="projects-home-title">말씀을 더 깊이 읽는 네 가지 길</h2></div>
-      <p class="body">묵상에서 본문 연구와 통독, 성경의 역사·문화적 배경 탐색까지 필요한 도구를 선택해 보세요.</p>
-    </div>
-    <div class="projects-home__grid">
-      <article class="project-card project-card--art" aria-labelledby="project-art-title">
-        <div class="project-card__media"><img src="/assets/img/web/home-digital-art-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
-        <div class="project-card__copy"><p class="project-card__label">묵상</p><h3 id="project-art-title">내 손안의 예술성경</h3><p>그림과 음악, 말씀을 함께 감상하며 한 본문에 천천히 머무는 작은 웹북입니다.</p><a class="project-card__link" href="/art-bible/">예술성경 펼치기 →</a></div>
-      </article>
-      <article class="project-card project-card--study" aria-labelledby="project-study-title">
-        <div class="project-card__media"><img src="/assets/img/web/home-digital-study-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
-        <div class="project-card__copy"><p class="project-card__label">본문 연구</p><h3 id="project-study-title">주드성경</h3><p>원문과 본문 연구, 지도와 연표를 함께 살피며 성경의 문맥을 깊이 읽습니다.</p><a class="project-card__link" href="/judebible/">주드성경 알아보기 →</a></div>
-      </article>
-      <article class="project-card project-card--map" aria-labelledby="project-map-title">
-        <div class="project-card__media"><img src="/assets/img/web/home-digital-map-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
-        <div class="project-card__copy"><p class="project-card__label">성경 통독</p><h3 id="project-map-title">성경문학지도</h3><p>성경 66권의 문학단위와 문맥을 따라 읽는 통독 안내서. 전 6권의 실제 내지를 미리 살펴보세요.</p><a class="project-card__link" href="/bible-literary-map/">성경문학지도 미리보기 →</a></div>
-      </article>
-      <article class="project-card project-card--library" aria-labelledby="project-library-title">
-        <div class="project-card__media"><img src="/assets/img/web/home-digital-library-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
-        <div class="project-card__copy"><p class="project-card__label">성경 배경 탐색</p><h3 id="project-library-title">말씀의 서재</h3><p>인물·민족·지명·사물·제도·사건을 다루는 150편의 성경 백과를 검색합니다.</p><a class="project-card__link" href="/word-library/">말씀의 서재 찾아보기 →</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEO CHANNELS — external YouTube channels, reader-initiated navigation -->
 <section class="video-channels" id="video-channels" aria-labelledby="video-channels-title">
   <div class="wrap">
     <div class="video-channels__head">
@@ -699,7 +671,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </div>
 </section>
 
-<!-- 5. VISUAL MEDITATION — EDITORIAL_PAUSE (not a product list or series index) -->
 <section class="visual" id="visual-meditation" aria-labelledby="visual-title">
   <div class="visual__field" aria-hidden="true">
       <img src="assets/img/visual-field/coast-sharon.jpg" alt="" width="2048" height="1152" loading="lazy" decoding="async">
@@ -714,13 +685,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   </div>
 </section>
 
-<!-- 6. ABOUT — why, who, editorial direction (former Why section merged here) -->
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="about__copy">
     <span class="anchor-alias" id="why" aria-hidden="true"></span>
     <p class="eyebrow">소개</p>
     <h2 class="section-title" id="about-title">말씀의 숲이<br>만들고 싶은 것</h2>
-    <p class="about__vision">삶의 본질과 의미를 담아<br>미쁘고 아름다운 책을 만듭니다.</p>
     <dl class="about__points">
       <div><dt>왜 만드는가</dt><dd>빠른 답보다 오래 남는 질문을, 많은 정보보다 깊이 읽는 시간을 중요하게 생각합니다.</dd></div>
       <div><dt>만드는 사람</dt><dd>생명숲교회에서 말씀을 연구하고 가르치며, 성경과 예술과 오늘의 삶을 글과 그림으로 엮습니다.</dd></div>
@@ -734,7 +703,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
         <p>관계와 사랑, 기다림과 헤어짐, 믿음과 삶을 천천히 들여다보고 오래 곁에 둘 수 있는 책으로 만들어 갑니다.</p>
       </div>
     </details>
-    <blockquote class="about__quote-line">미쁘고 아름다운 책으로,<br>말씀과 삶 사이에 오래 머무는 시간.</blockquote>
     <a class="cta" href="#page-top">처음으로 돌아가기 →</a>
   </div>
   <figure class="about__media"><img src="assets/img/hero-v2.jpg" alt="햇빛이 드는 자리에서 펼쳐진 책과 잎 그림자가 있는 장면" width="1072" height="941" loading="lazy" decoding="async"><blockquote class="about__quote">읽고 난 뒤에도<br>한 문장과 한 장면이<br>삶에 오래 남도록.</blockquote></figure>
