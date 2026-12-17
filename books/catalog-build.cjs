@@ -2,8 +2,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'), file=path.join(__dirname,'index.html');
 const data=JSON.parse(fs.readFileSync(path.join(__dirname,'catalog.json'),'utf8'));
 const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const literary=fs.readFileSync(path.join(root,'bible-literary-map','index.html'),'utf8');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ids=new Set();for(const b of [...data.listed,...data.forthcoming]){assert(!ids.has(b.id),'duplicate '+b.id);ids.add(b.id);assert(b.title&&b.meta);if(b.purchase){assert(/^https:\/\/product\.kyobobook\.co\.kr\/detail\/S\d+$/.test(b.purchase));assert(home.includes(b.purchase),'homepage missing purchase: '+b.title)}if(b.cover){assert(fs.existsSync(path.join(root,b.cover)),'missing cover '+b.cover)}}
+const ids=new Set();for(const b of [...data.listed,...data.forthcoming]){assert(!ids.has(b.id),'duplicate '+b.id);ids.add(b.id);assert(b.title&&b.meta);if(b.purchase){assert(/^https:\/\/product\.kyobobook\.co\.kr\/detail\/S\d+$/.test(b.purchase));if(b.group==='성경문학지도'){assert(literary.includes(b.purchase),'literary introduction missing purchase: '+b.title);assert(!home.includes(b.purchase),'duplicate literary purchase on homepage: '+b.title);assert(home.includes('href="/bible-literary-map/"'),'homepage missing literary introduction link')}else{assert(home.includes(b.purchase),'homepage missing purchase: '+b.title)}}if(b.cover){assert(fs.existsSync(path.join(root,b.cover)),'missing cover '+b.cover)}}
 assert(data.listed.every(b=>b.purchase&&b.cover));assert(data.forthcoming.every(b=>!b.purchase));
 const action=b=>b.releaseDate?'교보문고에서 보기':'교보문고에서 구매하기';
 const buy=b=>'<a class="bk-catalog__buy" href="'+esc(b.purchase)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(b.title)+' '+action(b)+'">'+action(b)+' ↗</a>';
@@ -43,5 +44,5 @@ const index=`  <section class="bk-index" id="published-catalog" aria-labelledby=
 function replaceBlock(s,name,body){const start='<!-- CATALOG:'+name+':START -->',end='<!-- CATALOG:'+name+':END -->';assert(s.includes(start)&&s.includes(end));return s.replace(new RegExp(start+'[\\s\\S]*?'+end),start+'\n'+body+'\n  '+end)}
 let before=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
 let after=replaceBlock(replaceBlock(before,'LITERARY',feature),'INDEX',index);
-if(process.argv.includes('--check')){assert.equal(after,before,'catalog HTML out of date');console.log('PASS: '+data.listed.length+' registered, '+data.forthcoming.length+' forthcoming; source and HTML aligned; all homepage purchase links matched');}
+if(process.argv.includes('--check')){assert.equal(after,before,'catalog HTML out of date');console.log('PASS: '+data.listed.length+' registered, '+data.forthcoming.length+' forthcoming; source and HTML aligned; purchase links matched across homepage and literary introduction');}
 else{fs.writeFileSync(file,after);console.log('Generated catalog HTML');}

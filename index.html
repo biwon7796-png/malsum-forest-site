@@ -141,7 +141,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .book-item__title{margin-top:6px;font:700 20px/1.25 var(--serif);letter-spacing:-.02em;color:var(--navy)}
 .book-item__pub{margin-top:6px;font-size:12px;color:var(--muted)}
 .book-item .book-link{margin-top:4px}
-.book-item--feature{grid-column:1/-1;grid-template-columns:132px minmax(0,1fr)}
+
 .book-item__desc{margin:8px 0;font-size:14px;line-height:1.65;color:var(--muted)}
 .book-link--buy{display:flex;width:fit-content;margin-top:0!important;font-weight:500}
 .forthcoming{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule-soft);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px}
@@ -275,7 +275,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
   .book-lead__facts{grid-template-columns:1fr;gap:6px}
   .book-shelf{grid-template-columns:1fr;gap:26px}
   .book-item{grid-template-columns:84px minmax(0,1fr)}
-  .book-item--feature{grid-template-columns:96px minmax(0,1fr)}
+
   .book-item__title{font-size:19px}
   .explore__rows{grid-template-columns:1fr}
   .explore-row,.explore-row:last-child{grid-column:auto;min-height:auto;border-right:0;border-bottom:1px solid #cdd7da;padding:20px 0}
@@ -478,10 +478,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
         </div>
       </a>
       <div class="home-discovery__links">
-        <a class="home-discovery__link" href="/bible-literary-map/">
-          <div><h3 class="home-discovery__name">성경문학지도</h3><p class="home-discovery__text">성경 66권을 다루는 통독 안내서와 권별 미리보기를 살펴봅니다.</p></div>
-          <span class="home-discovery__arrow" aria-hidden="true">→</span>
-        </a>
         <a class="home-discovery__link" href="/word-library/">
           <div><h3 class="home-discovery__name">말씀의 서재</h3><p class="home-discovery__text">성경 인물·지명·사건 등 150편의 성경 백과를 만나보세요.</p></div>
           <span class="home-discovery__arrow" aria-hidden="true">→</span>
@@ -569,57 +565,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       </article>
 
       <ul class="book-shelf" aria-label="함께 만날 수 있는 책">
-        <li class="book-item book-item--feature">
-          <figure class="book-item__cover"><img src="assets/img/web/bible-literary-map-1-cover-w360.webp" alt="《성경문학지도 1 모세오경》 앞표지" width="360" height="509" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <h3 class="book-item__title">성경문학지도 1 모세오경</h3>
-            <p class="book-item__desc">창세기부터 신명기까지, 모세오경 다섯 권의 구성과 이야기 흐름을 살피며 통독을 이어 가는 책입니다.</p>
-            <a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000222184687" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item book-item--feature">
-          <figure class="book-item__cover"><img src="assets/img/web/bible-literary-map-2-cover-w360.webp" alt="《성경문학지도 2 역사서》 앞표지" width="360" height="509" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <h3 class="book-item__title">성경문학지도 2 역사서</h3>
-            <p class="book-item__desc">여호수아부터 에스더까지, 이스라엘의 정착과 왕국, 포로기와 귀환을 따라 역사서의 이야기 흐름을 살핍니다.</p>
-            <a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000222184685" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item book-item--feature">
-          <figure class="book-item__cover"><img src="assets/img/web/bible-literary-map-3-cover-w360.webp" alt="《성경문학지도 3 시가서》 앞표지" width="360" height="509" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <h3 class="book-item__title">성경문학지도 3 시가서</h3>
-            <p class="book-item__desc">욥기부터 아가까지, 고난과 기도, 지혜와 사랑을 노래하는 시가서 다섯 권의 흐름을 살핍니다.</p>
-            <a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000222184683" target="_blank" rel="noopener noreferrer">교보문고에서 구매하기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item book-item--feature">
-          <figure class="book-item__cover"><img src="assets/img/web/bible-literary-map-4-cover-w360.webp" alt="《성경문학지도 4 예언서》 앞표지" width="360" height="509" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <p class="book-item__issue">발행일 2026. 12. 21</p>
-            <h3 class="book-item__title">성경문학지도 4 예언서</h3>
-            <p class="book-item__desc">이사야부터 말라기까지, 예언서의 역사적 맥락과 심판, 회복의 메시지를 따라 읽습니다.</p>
-            <a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000222242922" target="_blank" rel="noopener noreferrer">교보문고에서 보기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item book-item--feature">
-          <figure class="book-item__cover"><img src="assets/img/web/bible-literary-map-5-cover-w360.webp" alt="《성경문학지도 5 복음서와 사도행전》 앞표지" width="360" height="509" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <p class="book-item__issue">발행일 2026. 12. 21</p>
-            <h3 class="book-item__title">성경문학지도 5 복음서와 사도행전</h3>
-            <p class="book-item__desc">네 복음서와 사도행전을 따라 예수 그리스도의 사역과 복음의 확장 흐름을 살핍니다.</p>
-            <a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000222242920" target="_blank" rel="noopener noreferrer">교보문고에서 보기 ↗</a>
-          </div>
-        </li>
-        <li class="book-item book-item--feature">
-          <figure class="book-item__cover"><img src="assets/img/web/bible-literary-map-6-cover-w360.webp" alt="《성경문학지도 6 서신서와 요한계시록》 앞표지" width="360" height="509" loading="lazy" decoding="async"></figure>
-          <div class="book-item__meta">
-            <p class="book-item__issue">발행일 2026. 12. 21</p>
-            <h3 class="book-item__title">성경문학지도 6 서신서와 요한계시록</h3>
-            <p class="book-item__desc">신약 서신서와 요한계시록의 문맥과 핵심 메시지를 따라 읽습니다.</p>
-            <a class="book-link book-link--buy" href="https://product.kyobobook.co.kr/detail/S000222242921" target="_blank" rel="noopener noreferrer">교보문고에서 보기 ↗</a>
-          </div>
-        </li>
         <li class="book-item">
           <figure class="book-item__cover"><img src="assets/img/web/fear-and-faith-cover-w240.webp" srcset="assets/img/web/fear-and-faith-cover-w240.webp 240w, assets/img/web/fear-and-faith-cover-w480.webp 480w" sizes="96px" alt="《말씀의 숲》 주제호 03 《두려움과 믿음》 공식 표지" width="240" height="338" loading="lazy" decoding="async"></figure>
           <div class="book-item__meta">
@@ -713,7 +658,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
       </article>
       <article class="project-card project-card--map" aria-labelledby="project-map-title">
         <div class="project-card__media"><img src="/assets/img/web/home-digital-map-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
-        <div class="project-card__copy"><p class="project-card__label">성경 통독</p><h3 id="project-map-title">성경문학지도</h3><p>성경 66권을 문학단위와 문맥에 따라 읽는 통독 안내서와 권별 대표 단위를 만나보세요.</p><a class="project-card__link" href="/bible-literary-map/">성경문학지도 미리보기 →</a></div>
+        <div class="project-card__copy"><p class="project-card__label">성경 통독</p><h3 id="project-map-title">성경문학지도</h3><p>성경 66권의 문학단위와 문맥을 따라 읽는 통독 안내서. 전 6권의 실제 내지를 미리 살펴보세요.</p><a class="project-card__link" href="/bible-literary-map/">성경문학지도 미리보기 →</a></div>
       </article>
       <article class="project-card project-card--library" aria-labelledby="project-library-title">
         <div class="project-card__media"><img src="/assets/img/web/home-digital-library-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
