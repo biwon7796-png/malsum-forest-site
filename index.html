@@ -361,7 +361,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .projects-home{padding:76px 0 82px;background:#f7f2e8;border-top:1px solid #e5dac7;border-bottom:1px solid #e5dac7}
 .projects-home__head{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:30px}
 .projects-home__head .body{max-width:400px}.projects-home__head .section-title{text-wrap:balance}
-.projects-home__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.projects-home__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .project-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #ded5c7;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(59,43,23,.04)}
 .project-card__media{display:block;aspect-ratio:16/9;overflow:hidden;background:#e9e3d9;border-bottom:1px solid #eee7dc}
 .project-card__media img{display:block;width:100%;height:100%;object-fit:cover}
@@ -372,6 +372,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .project-card__link{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;font-size:14px;font-weight:700;color:var(--navy);border-bottom:1px solid rgba(18,58,90,.35)}
 .project-card__link:hover{color:var(--blue-text)}
 .project-card__link:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+@media(min-width:1081px) and (max-width:1279px){.projects-home__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1080px){.projects-home__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .about__more{max-width:520px;margin-top:28px;border-top:1px solid rgba(18,58,90,.18);border-bottom:1px solid rgba(18,58,90,.18)}
 .about__more summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;color:var(--navy);font-size:14px;font-weight:700;list-style:none}
@@ -466,6 +467,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:600px){.home-discovery__atlas{grid-template-columns:minmax(100px,.76fr) minmax(0,1fr)}}
 @media(max-width:340px){.home-discovery__atlas{grid-template-columns:1fr}.hero__copy{padding-top:38px}}
 
+@media(min-width:1280px){.project-card__copy{padding:18px 15px}.project-card__link{font-size:13px}}
 </style>
 </head>
 <body>
@@ -553,13 +555,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <section class="projects-home" id="digital-projects" aria-labelledby="projects-home-title">
   <div class="wrap">
     <div class="projects-home__head">
-      <div><p class="eyebrow">디지털 성경 서비스</p><h2 class="section-title" id="projects-home-title">말씀을 더 깊이 읽는 네 가지 길</h2></div>
-      <p class="body">묵상에서 본문 연구와 통독, 성경의 역사·문화적 배경 탐색까지 필요한 도구를 선택해 보세요.</p>
+      <div><p class="eyebrow">디지털 성경 서비스</p><h2 class="section-title" id="projects-home-title">말씀을 더 깊이 읽는 다섯 가지 길</h2></div>
+      <p class="body">본문 연구와 개인 필기, 통독, 성경 배경 탐색, 묵상까지 필요한 도구를 선택해 보세요.</p>
     </div>
     <div class="projects-home__grid">
       <article class="project-card project-card--study" aria-labelledby="project-study-title">
         <div class="project-card__media"><img src="/assets/img/web/home-digital-study-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
         <div class="project-card__copy"><p class="project-card__label">본문 연구</p><h3 id="project-study-title">주드성경</h3><p>원문과 본문 연구, 지도와 연표를 함께 살피며 성경의 문맥을 깊이 읽습니다.</p><a class="project-card__link" href="/judebible/">주드성경 알아보기 →</a></div>
+      </article>
+      <article class="project-card project-card--note" aria-labelledby="project-note-title">
+        <div class="project-card__media"><img src="/assets/img/web/home-digital-biblenote-w640.webp" loading="lazy" decoding="async" alt="바이블노트 무료 공개 버전 성경 읽기 화면" width="640" height="360"></div>
+        <div class="project-card__copy"><p class="project-card__label">개인 연구 · 무료</p><h3 id="project-note-title">바이블노트</h3><p>성경을 읽으며 밑줄과 필기, 연구 노트를 남기는 나만의 성경노트입니다.</p><a class="project-card__link" href="https://biwon7796-png.github.io/biblenote/" target="_blank" rel="noopener noreferrer">무료로 사용하기 ↗</a></div>
       </article>
       <article class="project-card project-card--map" aria-labelledby="project-map-title">
         <div class="project-card__media"><img src="/assets/img/web/home-digital-map-w640.webp" loading="lazy" decoding="async" alt="" width="640" height="360"></div>
